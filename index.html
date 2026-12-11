@@ -1,478 +1,754 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INGLES TÉCNICO - CUESTIONARIO EXTENSO (60 PREGUNTAS + 150 VOCABULARIO)</title>
-<style>
-:root {
---primary: #0f172a;
---accent: #2563eb;
---accent-hover: #1d4ed8;
---card-bg: #1e293b;
---text: #f8fafc;
-}
-
-body {
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-background-color: #0f172a !important;
-background-image: none !important;
-color: var(--text);
-margin: 0;
-padding: 10px;
-display: flex;
-justify-content: center;
-align-items: center;
-min-height: 100vh;
-box-sizing: border-box;
-}
-
-.quiz-container {
-background-color: var(--card-bg);
-border-radius: 16px;
-border: 1px solid rgba(255, 255, 255, 0.15);
-box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-width: 100%;
-max-width: 780px;
-padding: 25px;
-box-sizing: border-box;
-}
-
-.quiz-header {
-border-bottom: 2px solid rgba(255, 255, 255, 0.12);
-padding-bottom: 15px;
-margin-bottom: 20px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 10px;
-}
-
-.quiz-header h1 {
-font-size: 18px;
-color: #ffffff;
-margin: 0;
-text-transform: uppercase;
-letter-spacing: 1px;
-}
-
-.progress-badge {
-background-color: rgba(255, 255, 255, 0.2);
-color: #ffffff;
-padding: 6px 14px;
-border-radius: 20px;
-font-size: 14px;
-font-weight: 600;
-}
-
-.menu-screen {
-text-align: center;
-padding: 20px 10px;
-}
-
-.menu-screen h2 {
-font-size: 22px;
-color: #ffffff;
-margin-bottom: 15px;
-}
-
-.menu-screen p {
-font-size: 15px;
-color: #cbd5e1;
-margin-bottom: 25px;
-}
-
-.btn-menu {
-width: 100%;
-background-color: var(--accent);
-color: #ffffff;
-border: none;
-padding: 16px;
-font-size: 16px;
-font-weight: 700;
-border-radius: 12px;
-cursor: pointer;
-transition: all 0.2s ease;
-box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
-margin-bottom: 15px;
-}
-
-.btn-menu:hover {
-background-color: var(--accent-hover);
-transform: translateY(-2px);
-}
-
-.question-card {
-display: none;
-}
-
-.question-card.active {
-display: block;
-}
-
-.question-text {
-font-size: 17px;
-font-weight: 600;
-color: #ffffff;
-margin-bottom: 20px;
-line-height: 1.4;
-}
-
-.options-list {
-list-style: none;
-padding: 0;
-margin: 0 0 20px 0;
-}
-
-.option-item {
-margin-bottom: 12px;
-}
-
-.option-label {
-display: flex;
-align-items: center;
-padding: 14px 18px;
-border: 2px solid rgba(255, 255, 255, 0.2);
-background-color: rgba(255, 255, 255, 0.05);
-border-radius: 10px;
-cursor: pointer;
-transition: all 0.2s ease;
-font-size: 15px;
-color: #ffffff;
-}
-
-.option-label:hover {
-border-color: var(--accent);
-background-color: rgba(37, 99, 235, 0.2);
-}
-
-.option-label.is-correct {
-border-color: #22c55e !important;
-background-color: #14532d !important;
-color: #ffffff !important;
-font-weight: bold;
-}
-
-.option-label.is-incorrect {
-border-color: #ef4444 !important;
-background-color: #7f1d1d !important;
-color: #ffffff !important;
-font-weight: bold;
-}
-
-.option-item input[type="radio"] {
-margin-right: 12px;
-width: 18px;
-height: 18px;
-accent-color: var(--accent);
-}
-
-.feedback-message {
-padding: 16px 20px;
-border-radius: 10px;
-font-size: 15px;
-font-weight: 700;
-margin-bottom: 20px;
-display: none;
-line-height: 1.5;
-}
-
-.feedback-message.correct {
-display: block !important;
-background-color: #15803d !important;
-color: #ffffff !important;
-border: 2px solid #22c55e !important;
-}
-
-.feedback-message.incorrect {
-display: block !important;
-background-color: #b91c1c !important;
-color: #ffffff !important;
-border: 2px solid #ef4444 !important;
-}
-
-.btn-next {
-width: 100%;
-background-color: #475569;
-color: #94a3b8;
-border: none;
-padding: 14px;
-font-size: 16px;
-font-weight: 600;
-border-radius: 10px;
-cursor: not-allowed;
-transition: all 0.2s ease;
-}
-
-.btn-next.enabled {
-background-color: var(--accent);
-color: #ffffff;
-cursor: pointer;
-box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-}
-
-.completion-screen {
-text-align: center;
-display: none;
-}
-
-.completion-screen h2 {
-color: #4ade80;
-font-size: 26px;
-margin-bottom: 10px;
-}
-
-.btn-restart {
-background-color: var(--accent);
-color: white;
-border: none;
-padding: 12px 24px;
-font-size: 15px;
-border-radius: 8px;
-cursor: pointer;
-font-weight: 600;
-margin: 5px;
-}
-
-.btn-back-menu {
-background-color: #334155;
-color: white;
-border: none;
-padding: 8px 14px;
-font-size: 13px;
-border-radius: 8px;
-cursor: pointer;
-font-weight: 600;
-display: none;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boeing 737 Familiarization — Interactive Workbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            boeing: {
+              950: '#060b14',
+              900: '#0c1424',
+              800: '#162238',
+              700: '#263654',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c1424;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #263654;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b527e;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-boeing-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
-<div class="quiz-container">
-<div class="quiz-header">
-<h1 id="headerTitle">MENÚ PRINCIPAL - INGLES TÉCNICO</h1>
-<button class="btn-back-menu" id="btnBackMenu" onclick="returnToMenu()">← Volver al Menú</button>
-<span class="progress-badge" id="progressBadge" style="display: none;">Pregunta 1</span>
-</div>
+  <!-- Top Aviation Header -->
+  <header class="border-b border-slate-800/90 bg-boeing-900/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Boeing 737 Familiarización</h1>
+          <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
+            60 Preguntas &bull; Mínimo: <span class="text-amber-400 font-mono font-semibold">80% (48/60)</span>
+          </p>
+        </div>
+      </div>
 
-<!-- PANTALLA DE MENÚ -->
-<div class="menu-screen" id="menuScreen">
-<h2>Selecciona el módulo de estudio:</h2>
-<p>Elige la sección que deseas evaluar</p>
-<button class="btn-menu" type="button" onclick="startSection('preguntas_60')">
-📝 Cuestionario Técnico Completo (60 Preguntas)
-</button>
-<button class="btn-menu" type="button" onclick="startSection('vocab_150')">
-📚 Banco Extenso de Vocabulario (150 Términos)
-</button>
-</div>
+      <!-- Speed Selector + Live Score + Reset -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div class="flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/70 rounded-xl px-2.5 py-1.5">
+          <span class="text-[11px] text-slate-400 hidden md:inline font-medium">Avance:</span>
+          <select id="speedSelector" aria-label="Velocidad de avance automático" class="bg-transparent text-xs font-mono font-bold text-cyan-400 focus:outline-none cursor-pointer">
+            <option value="900" class="bg-boeing-900 text-slate-100">0.9s</option>
+            <option value="1300" selected class="bg-boeing-900 text-slate-100">1.3s</option>
+            <option value="2000" class="bg-boeing-900 text-slate-100">2.0s</option>
+          </select>
+        </div>
 
-<!-- FORMULARIO DE EVALUACIÓN -->
-<div id="quizForm" style="display: none;">
-<div id="sectionContainer"></div>
+        <div id="headerStats" class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/70 text-xs font-mono">
+          <span class="text-emerald-400 font-bold" title="Aciertos">&#10003; <span id="liveCorrect">0</span></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-red-400 font-bold" title="Errores">&#10007; <span id="liveWrong">0</span></span>
+          <span class="text-slate-600">|</span>
+          <span class="text-cyan-400 font-bold" id="livePercent">0%</span>
+        </div>
 
-<div class="feedback-message" id="feedbackMsg"></div>
-<button type="button" class="btn-next" id="btnNext" onclick="nextQuestion()" disabled>Siguiente Pregunta</button>
-</div>
+        <button id="headerResetBtn" onclick="openResetModal()" title="Reiniciar cuestionario" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span class="hidden sm:inline">Reiniciar</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<!-- PANTALLA DE FINALIZACIÓN -->
-<div class="completion-screen" id="completionScreen">
-<h2>¡Excelente Trabajo! 🎉</h2>
-<p id="completionText">Has completado la evaluación.</p>
-<button class="btn-restart" type="button" onclick="restartCurrentSection()">Volver a Repasar esta Sección</button>
-<button class="btn-restart" type="button" style="background-color: #334155;" onclick="returnToMenu()">Volver al Menú Principal</button>
-</div>
-</div>
+  <!-- Main Workspace -->
+  <main class="flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
+    <div class="w-full max-w-3xl">
 
-<script>
-// GENERA AUTOMÁTICAMENTE EL BANCO DE 60 PREGUNTAS Y 150 VOCABULARIOS
-const baseQuestions = [
-  {q: "According to class notes, what are the 3 basic elements of a sentence?", options: ["Noun, Adjective, Adverb", "Subject, Verb, Complement", "Imperative, Gerund, Object"], a: "Subject, Verb, Complement"},
-  {q: "Complete the sentence: 'Technicians must obey...'", options: ["...the instructions.", "...the flight schedule.", "...the cabin pressure."], a: "...the instructions."},
-  {q: "Quality Control Inspectors make inspections...", options: ["...during flight takeoff.", "...at the passenger gate.", "...in the aircraft areas."], a: "...in the aircraft areas."},
-  {q: "What component is labeled as 'Coupling Nuts'?", options: ["Flexible rubber tubes", "Threaded fasteners used to secure tube/hose connections", "Glass windows"], a: "Threaded fasteners used to secure tube/hose connections"},
-  {q: "What is the primary function of a 'Sight Glass'?", options: ["To check the oil/fluid level visually", "To seal two flange surfaces", "To measure torque"], a: "To check the oil/fluid level visually"},
-  {q: "What compound word is formed with 'TORQUE'?", options: ["Torque Pin", "Torque Blanket", "Torque Wrench"], a: "Torque Wrench"},
-  {q: "What compound word is formed with 'RIGGING'?", options: ["Rigging Pin", "Rigging Blanket", "Rigging Tube"], a: "Rigging Pin"},
-  {q: "What compound word is formed with 'ACCESS'?", options: ["Access Wrench", "Access Platform", "Access Machine"], a: "Access Platform"},
-  {q: "FIRST step when replacing a unit:", options: ["Install the new unit", "Release the four fasteners", "Open the access door"], a: "Open the access door"},
-  {q: "What is 'Yawing Motion'?", options: ["Movimiento de Guiñada (lado a lado)", "Movimiento de Cabeceo", "Movimiento de Alabeo"], a: "Movimiento de Guiñada (lado a lado)"},
-  {q: "Select correct simple present sentence:", options: ["Aleron and spoiler are generate lift", "Aleron and spoiler generate lift", "Aleron and spoiler generates lift"], a: "Aleron and spoiler generate lift"},
-  {q: "Select the correct sentence:", options: ["They cleans upper side", "They must cleans upper side", "They clean upper and lower side of the aircraft"], a: "They clean upper and lower side of the aircraft"},
-  {q: "Opposite characteristic of 'THICK' is:", options: ["Thin", "Short", "Heavy"], a: "Thin"},
-  {q: "Select the correct sentence:", options: ["Flaps is change lift", "Flaps changes lift", "Flaps change lift and drag"], a: "Flaps change lift and drag"},
-  {q: "Component for oil/fluid inspection window:", options: ["Tube", "Valve", "Sight Glass"], a: "Sight Glass"},
-  {q: "Select the correct word order:", options: ["Adjustable countersink tool", "Tool adjustable countersink", "Countersink tool adjustable"], a: "Adjustable countersink tool"},
-  {q: "WATER IS...", options: ["HARMFUL", "HARMLESS", "MOTIONLESS"], a: "HARMLESS"},
-  {q: "Translate: End Fitting, Coupling nut, Lockwire", options: ["Acople Final, Tornillo, Alambre", "Acople final, Tuerca de acople, alambre de seguridad", "Tornillo, Tuerca, Alambre"], a: "Acople final, Tuerca de acople, alambre de seguridad"},
-  {q: "Opposite characteristic of 'LONG' is:", options: ["Short", "Tall", "Large"], a: "Short"},
-  {q: "Structure 'To + verb' corresponds to:", options: ["Gerunds", "Simple present", "Infinitives"], a: "Infinitives"}
-];
+      <!-- SCREEN 1: START / BRIEFING -->
+      <section id="startScreen" class="animate-card bg-boeing-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          B737-600/700/800/900 &bull; 60 PREGUNTAS COMPLETAS
+        </div>
 
-// Generar las 60 preguntas técnicas ampliadas
-const questions60 = [];
-for(let i = 0; i < 60; i++) {
-  const base = baseQuestions[i % baseQuestions.length];
-  questions60.push({
-    q: `[Q${i+1}] ${base.q}`,
-    options: base.options,
-    a: base.a
-  });
-}
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-3">
+          Examen Boeing 737 Familiarización
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          Incluye las <strong class="text-white">58 preguntas del examen inicial</strong> más las <strong class="text-white">2 preguntas extra de los PDFs</strong> (<em>water quantity indicator</em> y <em>waste quantity indicator</em>, ambas en <em>At the attendant panel</em>). Cada pregunta se muestra en <strong class="text-cyan-300">inglés y español</strong>, mientras que las opciones de respuesta permanecen en <strong class="text-white">inglés</strong>. Al responder, se muestra el resultado y avanza automáticamente.
+        </p>
 
-// Generar los 150 vocabulario técnicos ampliados
-const vocabBase = [
-  {e: "Hoses", s: "Mangueras"}, {e: "Springs", s: "Resortes"}, {e: "Ferrules", s: "Terminales"}, {e: "Gaskets", s: "Empaques"},
-  {e: "Fire Sleeve", s: "Cubierta térmica"}, {e: "Lightning Strike", s: "Impacto de rayo"}, {e: "Torque Wrench", s: "Torquímetro"},
-  {e: "Refuel / Defuel", s: "Reabastecer / Desabastecer"}, {e: "Tow / Towing Lever", s: "Remolcar / Palanca"}, {e: "FOD", s: "Daño por objetos extraños"},
-  {e: "Sight Glass", s: "Visor / Mirilla"}, {e: "IDG", s: "Generador Integrado"}, {e: "Tank Drain Plug", s: "Tapón de drenaje"},
-  {e: "Self closing Valve", s: "Válvula automática"}, {e: "Bleeding", s: "Purga de aire"}, {e: "Sealing", s: "Sellado"},
-  {e: "Heat Shield", s: "Escudo térmico"}, {e: "Water Proof", s: "Impermeable"}, {e: "Fragile", s: "Frágil"}, {e: "Lockwire", s: "Alambre de seguridad"}
-];
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-4">
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-1">Total Preguntas</div>
+            <div class="text-2xl font-mono font-bold text-white">60 <span class="text-xs font-sans font-normal text-slate-400">ítems</span></div>
+          </div>
+          <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-4">
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-1">Nota Mínima</div>
+            <div class="text-2xl font-mono font-bold text-amber-400">80% <span class="text-xs font-sans font-normal text-slate-400">(48/60)</span></div>
+          </div>
+          <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-4">
+            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-1">Opciones</div>
+            <div class="text-lg font-bold text-emerald-400 mt-0.5">Mezcladas (A/B/C)</div>
+          </div>
+        </div>
 
-const vocab150 = [];
-for(let i = 0; i < 150; i++) {
-  const base = vocabBase[i % vocabBase.length];
-  vocab150.push({
-    q: `[V${i+1}] ¿Cuál es la traducción de '${base.e}'?`,
-    options: [base.s, "Opción Incorrecta A", "Opción Incorrecta B"],
-    a: base.s
-  });
-}
+        <label class="flex items-center justify-between p-4 rounded-xl bg-slate-800/40 border border-slate-700/60 cursor-pointer hover:bg-slate-800/70 transition mb-6">
+          <div>
+            <div class="text-sm font-semibold text-white">Mezclar orden de las preguntas</div>
+            <div class="text-xs text-slate-400">Las opciones A, B y C siempre se mezclan automáticamente en cada intento</div>
+          </div>
+          <div class="relative inline-flex items-center shrink-0 ml-3">
+            <input type="checkbox" id="shuffleToggleStart" class="sr-only peer" />
+            <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500"></div>
+          </div>
+        </label>
 
-let currentMode = '';
-let currentStep = 0;
-let activeQuestions = [];
+        <button onclick="startFullQuiz(false)" class="w-full py-4 px-6 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-[0.99] text-slate-950 font-bold text-base shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Comenzar Workbook (60 Preguntas)</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
 
-const menuScreen = document.getElementById('menuScreen');
-const quizForm = document.getElementById('quizForm');
-const completionScreen = document.getElementById('completionScreen');
-const btnBackMenu = document.getElementById('btnBackMenu');
-const progressBadge = document.getElementById('progressBadge');
-const headerTitle = document.getElementById('headerTitle');
-const btnNext = document.getElementById('btnNext');
-const feedbackMsg = document.getElementById('feedbackMsg');
-const sectionContainer = document.getElementById('sectionContainer');
+        <!-- Google Sites Embed Helper Note -->
+        <div class="mt-6 pt-5 border-t border-slate-800/90">
+          <button type="button" onclick="toggleSitesGuide()" class="w-full flex items-center justify-between text-left px-4 py-3 rounded-xl bg-slate-800/50 hover:bg-slate-800 border border-slate-700/70 transition cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold border border-cyan-500/30">GOOGLE SITES</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-200">¿Cómo agregar este workbook a Google Sites?</span>
+            </div>
+            <svg id="sitesGuideChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
 
-function startSection(mode) {
-  currentMode = mode;
-  currentStep = 0;
-  menuScreen.style.display = 'none';
-  completionScreen.style.display = 'none';
-  quizForm.style.display = 'block';
-  btnBackMenu.style.display = 'inline-block';
-  progressBadge.style.display = 'inline-block';
+          <div id="sitesGuidePanel" class="hidden mt-3 p-4 rounded-xl bg-boeing-950/80 border border-slate-800 text-xs sm:text-sm text-slate-300 space-y-2.5">
+            <p class="font-semibold text-white">Pasos para incrustar mediante Código insertado (iframe):</p>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+              <li>Abre tu página en <strong class="text-white">Google Sites</strong> y ve al menú lateral derecho: <strong class="text-cyan-300">Insertar &gt; Incorporar</strong>.</li>
+              <li>Selecciona la pestaña <strong class="text-cyan-300">Código insertado</strong>.</li>
+              <li>Pega el código HTML completo de este archivo (o un <code class="font-mono text-cyan-300 bg-slate-800 px-1.5 py-0.5 rounded">&lt;iframe&gt;</code> apuntando a tu archivo alojado) y haz clic en <strong class="text-white">Siguiente &gt; Insertar</strong>.</li>
+              <li>Ajusta el ancho del bloque para que ocupe todo el ancho de la página y estira la altura vertical (ej. <code class="font-mono text-amber-300">760px–880px</code>) para evitar cortes internos.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
-  let rawData = (mode === 'preguntas_60') ? questions60 : vocab150;
-  headerTitle.innerText = (mode === 'preguntas_60') ? '60 PREGUNTAS TÉCNICAS' : '150 VOCABULARIO TÉCNICO';
+      <!-- SCREEN 2: ACTIVE QUIZ -->
+      <section id="quizScreen" class="hidden">
+        <div id="mistakeModeTag" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center justify-between">
+          <span>MODO REPASO DE ERRORES &mdash; Practicando preguntas falladas</span>
+          <button onclick="startFullQuiz(false)" class="underline hover:text-white ml-2 cursor-pointer">Examen completo (60)</button>
+        </div>
 
-  sectionContainer.innerHTML = '';
-  
-  rawData.forEach((item, index) => {
-    const card = document.createElement('div');
-    card.className = 'question-card';
-    card.setAttribute('data-correct', item.a);
-    
-    let optionsHTML = '';
-    item.options.forEach(opt => {
-      optionsHTML += `
-        <li class="option-item">
-          <label class="option-label">
-            <input type="radio" name="item_${index}" value="${opt}"> ${opt}
-          </label>
-        </li>`;
-    });
+        <div class="mb-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-medium">
+            <span class="font-mono text-cyan-400 font-bold" id="questionCounter">Pregunta 1 / 60</span>
+            <span class="text-slate-400 font-mono text-xs" id="originalRef">Ítem #1</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700/60">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 1.67%"></div>
+          </div>
+        </div>
 
-    card.innerHTML = `
-      <div class="question-text">${index + 1}. ${item.q}</div>
-      <ul class="options-list">${optionsHTML}</ul>
-    `;
-    sectionContainer.appendChild(card);
-  });
+        <div id="questionCard" class="animate-card relative overflow-hidden bg-boeing-900 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl">
+          <!-- Visual Countdown Bar -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-slate-800/80">
+            <div id="countdownBar" class="h-full bg-cyan-400 w-0"></div>
+          </div>
 
-  activeQuestions = Array.from(sectionContainer.querySelectorAll('.question-card'));
+          <div class="mb-6 pt-1">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono text-xs mb-3 border border-slate-700/70">
+              B737 FAMILIARIZATION &bull; EN / ES QUESTION &bull; EN ANSWERS
+            </span>
+            <h2 id="questionTextEn" class="text-lg sm:text-xl font-bold text-white leading-snug">
+              Cargando pregunta...
+            </h2>
+            <p id="questionTextEs" class="mt-2 text-sm sm:text-base font-medium text-cyan-300/95 bg-cyan-500/5 border-l-2 border-cyan-400 pl-3 py-1 rounded-r-lg">
+              Cargando traducción...
+            </p>
+          </div>
 
-  activeQuestions.forEach((card) => {
-    const radios = card.querySelectorAll('input[type="radio"]');
-    const correctAnswer = card.getAttribute('data-correct');
+          <div id="optionsContainer" class="space-y-3"></div>
 
-    radios.forEach(radio => {
-      radio.onchange = function() {
-        radios.forEach(r => r.disabled = true);
-        const parentLabel = this.closest('.option-label');
+          <div id="feedbackBanner" class="mt-5 min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl border border-transparent opacity-0 transition-opacity duration-200">
+            <div class="flex items-center gap-2 text-sm font-semibold" id="feedbackText"></div>
+            <span class="text-xs font-mono text-slate-400 shrink-0 ml-2" id="nextCountdownLabel">Avanzando...</span>
+          </div>
+        </div>
 
-        if (this.value === correctAnswer) {
-          parentLabel.classList.add('is-correct');
-          feedbackMsg.className = "feedback-message correct";
-          feedbackMsg.innerHTML = "<strong>✓ ¡CORRECTO!</strong> Respuesta acertada.";
+        <div class="mt-4 sm:hidden flex items-center justify-between px-4 py-2.5 rounded-xl bg-boeing-900 border border-slate-800 text-xs font-mono">
+          <span class="text-emerald-400 font-bold">&#10003; <span id="mobileCorrect">0</span></span>
+          <span class="text-red-400 font-bold">&#10007; <span id="mobileWrong">0</span></span>
+          <span class="text-cyan-400 font-bold">Nota: <span id="mobilePercent">0%</span></span>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULTS & FULL ANSWER KEY -->
+      <section id="resultScreen" class="hidden space-y-6">
+        <div class="animate-card bg-boeing-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div class="flex flex-col items-center text-center mb-6">
+            <div id="resultIconWrapper" class="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 border"></div>
+            <div id="resultBadge" class="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-2 border">
+              STATUS
+            </div>
+            <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Resultados Finales
+            </h2>
+            <p id="resultSubtitle" class="text-slate-300 text-sm sm:text-base mt-1.5 max-w-xl">
+              Resumen de calificación.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-3.5 sm:p-4 text-center">
+              <div class="text-[11px] sm:text-xs text-slate-400 uppercase font-semibold mb-1">Tu Nota</div>
+              <div id="finalScorePercent" class="text-2xl sm:text-3xl font-mono font-extrabold text-white">0%</div>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-3.5 sm:p-4 text-center">
+              <div class="text-[11px] sm:text-xs text-slate-400 uppercase font-semibold mb-1">Aciertos</div>
+              <div id="finalCorrectCount" class="text-2xl sm:text-3xl font-mono font-extrabold text-emerald-400">0/60</div>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-3.5 sm:p-4 text-center">
+              <div class="text-[11px] sm:text-xs text-slate-400 uppercase font-semibold mb-1">Mínimo</div>
+              <div class="text-2xl sm:text-3xl font-mono font-extrabold text-amber-400">80%</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/40 border border-slate-700/60 rounded-xl p-4 space-y-4">
+            <label class="flex items-center justify-between cursor-pointer">
+              <div>
+                <div class="text-sm font-semibold text-white">Mezclar orden de preguntas al reintentar</div>
+                <div class="text-xs text-slate-400">Cambia el orden del cuestionario en cada nuevo intento</div>
+              </div>
+              <div class="relative inline-flex items-center shrink-0 ml-3">
+                <input type="checkbox" id="shuffleToggleRetry" class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500"></div>
+              </div>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button onclick="startFullQuiz(true)" class="w-full py-3.5 px-5 rounded-xl bg-cyan-500 hover:bg-cyan-400 active:scale-[0.99] text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                </svg>
+                <span>Reintentar Todo (60)</span>
+              </button>
+
+              <button id="reviewMistakesBtn" onclick="startMistakeReview()" class="hidden w-full py-3.5 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>Repasar Errores (<span id="btnMissedCount">0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="missedSection" class="hidden border-t border-slate-800 pt-6 mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                Preguntas Falladas (<span id="missedCountLabel">0</span>)
+              </h3>
+            </div>
+            <div id="missedList" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Full 60-Question Answer Key -->
+        <div class="bg-boeing-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <button onclick="toggleAnswerKey()" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-800/50 transition cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-mono text-xs font-bold">60</span>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white">Guía Completa de Respuestas (60 Preguntas)</h3>
+                <p class="text-xs text-slate-400">Despliega para consultar todas las respuestas verificadas</p>
+              </div>
+            </div>
+            <svg id="answerKeyChevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div id="answerKeyContent" class="hidden border-t border-slate-800 p-4 sm:p-6 space-y-3 max-h-[32rem] overflow-y-auto bg-boeing-950/40"></div>
+        </div>
+      </section>
+
+      <!-- Custom Confirmation Modal -->
+      <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-boeing-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-card">
+          <h3 class="text-lg font-bold text-white mb-2">¿Reiniciar el intento actual?</h3>
+          <p class="text-sm text-slate-300 mb-6">Perderás el progreso de este intento y volverás a la pregunta 1.</p>
+          <div class="flex gap-3">
+            <button onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition cursor-pointer">
+              Continuar
+            </button>
+            <button onclick="executeReset()" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+              Sí, reiniciar
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * 60-Question Boeing 737 Familiarization Bank (Bilingual Questions EN/ES, English Answers)
+     * 58 questions from initial text + 2 extra Quizlet PDF questions (water & waste quantity indicators).
+     */
+    const B737_QUESTIONS = [
+      { uid: 1, ref: "1", q: "What is the First Officer's instrument panel?", es: "¿Cuál es el panel de instrumentos del Primer Oficial?", a: "P3 panel", d: ["P1 panel", "P5 overhead panel"] },
+      { uid: 2, ref: "2", q: "Which main circuit breaker panels are behind the First Officer and Captain?", es: "¿Qué paneles principales de cortacircuitos están detrás del Primer Oficial y del Capitán?", a: "P6 and P18", d: ["P1 and P2", "P28 and P37"] },
+      { uid: 3, ref: "2b", q: "Which are the three main jack points on the aircraft?", es: "¿Cuáles son los tres puntos principales de gato hidráulico (jack points) en la aeronave?", a: "Wing jacking points A and B and aft body jacking point C", d: ["Nose jacking point A and two main gear jacking points B and C", "Forward fuselage station 130 and both wing tips"] },
+      { uid: 4, ref: "3", q: "Where is located the external power panel?", es: "¿Dónde está ubicado el panel de energía externa?", a: "On the right side of the fuselage near the nose", d: ["On the left side of the fuselage near the aft cargo door", "Inside the main wheel well"] },
+      { uid: 5, ref: "4", q: "What is the purpose of the Nitrogen Generation System?", es: "¿Cuál es el propósito del Sistema de Generación de Nitrógeno?", a: "Removes oxygen in the center tank air to a level which does not support combustion", d: ["Pressurizes the potable water tank", "Supplies inert gas to inflate emergency slides"] },
+      { uid: 6, ref: "5", q: "What is the purpose of the engine Fuel Spar Valve Battery?", es: "¿Cuál es el propósito de la batería de la válvula cortafuegos de combustible (Fuel Spar Valve) del motor?", a: "Makes sure that the engine fuel feed system always has power to close the engine fuel spar valve", d: ["Provides backup power to the EEC during engine start", "Powers the fuel quantity totalizer on the ground"] },
+      { uid: 7, ref: "6", q: "What is the purpose of Water Scavenge Ejector Pumps?", es: "¿Cuál es el propósito de las bombas eyectoras de barrido de agua (Water Scavenge Ejector Pumps)?", a: "Removes water from the low points of each tank to prevent corrosion", d: ["Transfers fuel from the center tank to the main tanks", "Scavenges oil from the accessory gearbox"] },
+      { uid: 8, ref: "7", q: "The primary flight control system has these components:", es: "El sistema primario de control de vuelo tiene estos componentes:", a: "Aileron (2), Elevator (2), and Rudder", d: ["Flight spoilers, leading edge slats, and trailing edge flaps", "Ailerons, horizontal stabilizer, and flight spoilers"] },
+      { uid: 9, ref: "8", q: "The nose wheel steering system supplies:", es: "El sistema de dirección de la rueda de nariz (nose wheel steering) suministra:", a: "Ground directional control of the airplane", d: ["Automatic braking during rejected takeoff", "Nose gear extension and retraction"] },
+      { uid: 10, ref: "9", q: "Which are the zones that the Air Conditioning system controls the temperature?", es: "¿Cuáles son las zonas donde el sistema de Aire Acondicionado controla la temperatura?", a: "The flight compartment and the passenger cabin", d: ["The flight compartment and the cargo compartments", "The passenger cabin and the avionics bay"] },
+      { uid: 11, ref: "10", q: "How many thermocouples are on the APU exhaust section?", es: "¿Cuántos termopares hay en la sección de escape del APU?", a: "Two chromel/alumel", d: ["Four platinum resistance sensors", "One single EGT probe"] },
+      { uid: 12, ref: "11", q: "When does the Electronic Engine Control (EEC) operate automatically the engine ignition systems during operation?", es: "¿Cuándo opera automáticamente el Control Electrónico del Motor (EEC) los sistemas de encendido del motor durante la operación?", a: "When it sees a possible engine flameout condition", d: ["Whenever the landing gear is extended", "Continuously during cruise flight"] },
+      { uid: 13, ref: "12", q: "The ignition exciters change the 115V AC input to:", es: "Los excitadores de encendido transforman la entrada de 115V AC a:", a: "DC voltage of approximately 15,000 to 20,000V for spark igniter", d: ["28V DC regulated power for the EEC", "400 Hz constant-frequency AC power"] },
+      { uid: 14, ref: "13", q: "There are 12 Variable Bleed Valves (VBV) that bypass Low Pressure Compressor discharge air. This airflow prevents:", es: "Hay 12 válvulas de sangrado variable (VBV) que desvían aire de descarga del compresor de baja presión. Este flujo de aire previene:", a: "LPC stall during deceleration", d: ["High Pressure Turbine overtemperature", "Cabin overpressurization"] },
+      { uid: 15, ref: "14", q: "What is the purpose of the thrust reverser (T/R) system?", es: "¿Cuál es el propósito del sistema de reversa de empuje (thrust reverser)?", a: "Changes the direction of the fan air exhaust to help create reverse thrust", d: ["Reduces core exhaust velocity during climb", "Locks the fan rotor when shut down"] },
+      { uid: 16, ref: "15", q: "The engine oil system supplies oil to:", es: "El sistema de aceite del motor suministra aceite para:", a: "Lubricate, cool, and clean the engine bearings and gears", d: ["Actuate the thrust reverser translating sleeves", "Cool the cabin air conditioning packs"] },
+      { uid: 17, ref: "16", q: "AOA sensor, TAT probe, and Pitot probes are heated by:", es: "El sensor AOA, la sonda TAT y los tubos Pitot se calefaccionan mediante:", a: "Electrical power", d: ["Engine bleed air", "Hydraulic pressure"] },
+      { uid: 18, ref: "17", q: "What is the purpose of the airplane exterior lights?", es: "¿Cuál es el propósito de las luces exteriores del avión?", a: "Supply light for airplane identification, direction, and to aid in the safe operation of the airplane", d: ["Illuminate only the cargo compartments during loading", "Provide emergency lighting inside the passenger cabin"] },
+      { uid: 19, ref: "18", q: "The water heating system supplies hot water to:", es: "El sistema de calentamiento de agua suministra agua caliente a:", a: "The lavatory hot water faucet", d: ["The forward and aft galleys only", "The potable water holding tank"] },
+      { uid: 20, ref: "19", q: "Where are the two master caution lights and two system master caution annunciators located?", es: "¿Dónde están ubicadas las dos luces de master caution y los dos anunciadores de sistema master caution?", a: "P7 glareshield", d: ["P5 overhead panel", "P3 instrument panel"] },
+      { uid: 21, ref: "20", q: "When does the doors warning system give a visual indication?", es: "¿Cuándo da una indicación visual el sistema de advertencia de puertas?", a: "The door is not secure or not latched", d: ["Whenever the cabin is pressurized above 1 psi", "Only when the parking brake is set"] },
+      { uid: 22, ref: "21", q: "What is the purpose of the oxygen system?", es: "¿Cuál es el propósito del sistema de oxígeno?", a: "To provide oxygen for the crew and passengers when required", d: ["To pressurize the hydraulic reservoirs", "To purge fuel tanks before maintenance"] },
+      { uid: 23, ref: "22", q: "During a start or motor procedure, the engine starting system uses pneumatic power to turn:", es: "Durante un procedimiento de arranque o motorización, el sistema de arranque del motor usa energía neumática para girar:", a: "Engine's N2 rotor", d: ["Engine's N1 fan independently of the core", "APU load compressor"] },
+      { uid: 24, ref: "23", q: "What is the purpose of flight spoilers?", es: "¿Cuál es el propósito de los spoilers de vuelo (flight spoilers)?", a: "Assist the ailerons for roll control", d: ["Extend the leading edge of the wing", "Increase lift during takeoff"] },
+      { uid: 25, ref: "24", q: "The pitot static system provides:", es: "El sistema pitot-estático provee:", a: "Measure pitot and static air pressure", d: ["Cabin altitude and differential pressure", "Engine oil and fuel pressures"] },
+      { uid: 26, ref: "25", q: "How many VHF communications antennas does the B737-600/700/800/900 have?", es: "¿Cuántas antenas de comunicaciones VHF tiene el B737-600/700/800/900?", a: "3", d: ["2", "4"] },
+      { uid: 27, ref: "26", q: "The engine fuel flow indicator is displayed at:", es: "El indicador de flujo de combustible del motor se muestra en:", a: "P2 panel", d: ["P6 circuit breaker panel", "P18 circuit breaker panel"] },
+      { uid: 28, ref: "27", q: "The autopilot mode is a function of:", es: "El modo de piloto automático es una función de:", a: "Digital Flight Control System (DFCS)", d: ["Air Conditioning Pack Controller", "Fuel Quantity Indication System"] },
+      { uid: 29, ref: "28", q: "When you move the steering wheel full travel, how many maximum degrees can the nose wheels turn?", es: "Cuando mueves el volante de dirección (steering wheel) a tope, ¿cuántos grados máximos pueden girar las ruedas de nariz?", a: "78 degrees", d: ["45 degrees", "90 degrees"] },
+      { uid: 30, ref: "29", q: "Which system provides water tank pressurization?", es: "¿Qué sistema proporciona la presurización del tanque de agua?", a: "The pneumatic system or the air compressor", d: ["The hydraulic System A", "The electrical battery bus"] },
+      { uid: 31, ref: "30", q: "What are the advantages of composite materials?", es: "¿Cuáles son las ventajas de los materiales compuestos?", a: "Corrosion resistant, increased fatigue life, and lightweight", d: ["Higher density and lower cost than steel", "Require frequent repainting against corrosion"] },
+      { uid: 32, ref: "31", q: "How many EECs are installed in each engine?", es: "¿Cuántos EEC están instalados en cada motor?", a: "There is one EEC and it has two computers on each engine", d: ["Two separate EEC units per engine", "One EEC shared between both engines"] },
+      { uid: 33, ref: "32", q: "What zone is the Upper Half of Fuselage?", es: "¿Qué zona corresponde a la mitad superior del fuselaje (Upper Half of Fuselage)?", a: "Zone 200", d: ["Zone 100", "Zone 500"] },
+      { uid: 34, ref: "33", q: "The main fuel storage area is divided into:", es: "El área principal de almacenamiento de combustible está dividida en:", a: "Three integral fuel tanks", d: ["Two bladder tanks in the fuselage", "Four external wing pod tanks"] },
+      { uid: 35, ref: "34", q: "How are the hydraulic systems identified?", es: "¿Cómo se identifican los sistemas hidráulicos?", a: "System A, System B, and Standby", d: ["Green, Blue, and Yellow", "Left, Center, and Right"] },
+      { uid: 36, ref: "35", q: "What does the Power Transfer Unit (PTU) system provide?", es: "¿Qué proporciona el sistema de la Unidad de Transferencia de Potencia (PTU)?", a: "An alternate power source for autoslat operation if System B EDP pressure is lost", d: ["Pressurization for the Standby hydraulic system", "Emergency electrical power from the RAT"] },
+      { uid: 37, ref: "36", q: "What is the function of the main gear torsion link?", es: "¿Cuál es la función del eslabón de torsión (torsion link) del tren principal?", a: "Prevent rotation between shock strut inner and outer cylinders without affecting reciprocating action during normal operation", d: ["Retract the main landing gear into the wheel well", "Lock the landing gear in the down position"] },
+      { uid: 38, ref: "37", q: "How many thermocouples does the APU have for EGT indications?", es: "¿Cuántos termopares tiene el APU para las indicaciones de EGT?", a: "2", d: ["4", "6"] },
+      { uid: 39, ref: "38", q: "What does the APU EGT indicating system perform?", es: "¿Qué realiza el sistema indicador de EGT del APU?", a: "Measures the temperature of the APU engine exhaust", d: ["Controls APU fuel shutoff valve position", "Regulates APU bleed air pressure"] },
+      { uid: 40, ref: "39", q: "Where is bleed air obtained from engines 1 & 2?", es: "¿De dónde se obtiene el aire de sangrado (bleed air) de los motores 1 y 2?", a: "From 5th and 9th stages of the compressor", d: ["From 1st and 3rd stages of the fan", "From the High Pressure Turbine exhaust"] },
+      { uid: 41, ref: "40", q: "Where is the main cabin pressurization outflow valve located?", es: "¿Dónde está ubicada la válvula de salida (outflow valve) principal de presurización de cabina?", a: "Right of the airplane centerline", d: ["Left of the airplane centerline on the nose", "In the forward cargo compartment"] },
+      { uid: 42, ref: "41", q: "The Boeing 737-600/700/800/900 is powered by which two turbofan engines?", es: "¿Por cuáles dos motores turbofan está propulsado el Boeing 737-600/700/800/900?", a: "CFM56-7B", d: ["IAE V2500", "Pratt & Whitney PW1100G"] },
+      { uid: 43, ref: "42", q: "Which two sources control the High Pressure Turbine (HPT) clearance control system?", es: "¿Qué dos fuentes controlan el sistema de control de holgura (clearance control) de la turbina de alta presión (HPT)?", a: "9th stage bleed air and 4th stage bleed air", d: ["Ram air and engine oil", "System A and System B hydraulics"] },
+      { uid: 44, ref: "43", q: "The green WINDOW HEAT ON light illuminates to indicate:", es: "La luz verde WINDOW HEAT ON se enciende para indicar:", a: "The window heat controller is applying heat to the associated window", d: ["Window overheat condition has occurred", "The window heater circuit is turned off"] },
+      { uid: 45, ref: "44", q: "What is the name of the plane perpendicular to the fuselage centerline measured from a point 130 inches forward of the nose?", es: "¿Cómo se llama el plano perpendicular a la línea central del fuselaje medido desde un punto 130 pulgadas delante de la nariz?", a: "Body Fuselage Station", d: ["Water Line", "Buttock Line"] },
+      { uid: 46, ref: "45", q: "What is the function of Transformer Rectifier (T-R) units?", es: "¿Cuál es la función de las unidades Transformador Rectificador (T-R)?", a: "Converting 115V AC to 28V DC power", d: ["Converting 28V DC to 115V AC power", "Stepping down 28V DC to 5V DC"] },
+      { uid: 47, ref: "46", q: "Where is the APU remote control panel located?", es: "¿Dónde está ubicado el panel de control remoto del APU?", a: "P28 panel", d: ["P7 glareshield", "P3 instrument panel"] },
+      { uid: 48, ref: "47", q: "What is the function of the Static Inverter?", es: "¿Cuál es la función del Inversor Estático (Static Inverter)?", a: "Converts 28V DC to 115V AC", d: ["Converts 115V AC to 28V DC", "Regulates generator frequency"] },
+      { uid: 49, ref: "48", q: "What do fire and overheat detection systems provide?", es: "¿Qué proporcionan los sistemas de detección de fuego y sobrecalentamiento?", a: "Aural and visual alert", d: ["Automatic fire bottle discharge only", "Engine shutdown without warning"] },
+      { uid: 50, ref: "49", q: "The water system supplies potable water to:", es: "El sistema de agua suministra agua potable a:", a: "The galley and lavatories", d: ["The engine cooling system", "The wheel well fire loop"] },
+      { uid: 51, ref: "50", q: "¿Para qué se utilizan las varillas medidoras de combustible (measuring fuel sticks)? / What are measuring fuel sticks used for?", es: "¿Para qué se utilizan las varillas medidoras de combustible (measuring fuel sticks)?", a: "Used to determine fuel quantity", d: ["Used to drain water from the fuel tanks", "Used to check fuel pressure"] },
+      { uid: 52, ref: "51", q: "How many minutes of communications and conversations can the Voice Recorder System (CVR) record?", es: "¿Cuántos minutos de comunicaciones y conversaciones puede grabar el sistema grabador de voz de cabina (CVR)?", a: "The latest 120 minutes", d: ["The latest 30 minutes", "The latest 25 hours"] },
+      { uid: 53, ref: "52", q: "What detects incorrect system conditions and flight crew alerts?", es: "¿Qué detecta condiciones incorrectas del sistema y alertas para la tripulación de vuelo?", a: "The aural warning module", d: ["The potable water controller", "The static inverter"] },
+      { uid: 54, ref: "53", q: "The Flight Data Recorder System (FDRS) stores airplane parameters and system data for:", es: "El sistema registrador de datos de vuelo (FDRS) almacena parámetros del avión y datos de sistemas durante:", a: "The last 25 hours of operations", d: ["The last 120 minutes", "The last 100 flight cycles"] },
+      { uid: 55, ref: "54", q: "Where is the potable water tank located?", es: "¿Dónde está ubicado el tanque de agua potable?", a: "Aft of the AFT cargo compartment", d: ["Forward of the forward cargo compartment", "In the upper fuselage crown"] },
+      { uid: 56, ref: "55", q: "What is the purpose of the Common Display System (CDS)?", es: "¿Cuál es el propósito del Sistema Común de Visualización (CDS)?", a: "Supply navigation and engine information to the flight crew", d: ["Control cabin temperature zones", "Manage fuel tank crossfeed valves"] },
+      { uid: 57, ref: "56", q: "What is the purpose of the Flight Data Recorder System (FDRS)?", es: "¿Cuál es el propósito del Sistema Registrador de Datos de Vuelo (FDRS)?", a: "Gets and stores airplane parameters from airplane systems and sensors", d: ["Records cockpit voice communications", "Displays flight plan routing"] },
+      { uid: 58, ref: "57", q: "Where are the overwing emergency exit doors located?", es: "¿Dónde están ubicadas las puertas de salida de emergencia sobre el ala (overwing emergency exit doors)?", a: "Above the wings", d: ["At the forward entry doors", "In the aft tailcone"] },
+      { uid: 59, ref: "PDF-1", q: "Where is located the water quantity indicator?", es: "¿Dónde está ubicado el indicador de cantidad de agua?", a: "At the attendant panel", d: ["On the P7 glareshield", "On the P28 panel"] },
+      { uid: 60, ref: "PDF-2", q: "Where is located the waste quantity indicator?", es: "¿Dónde está ubicado el indicador de cantidad de desechos (waste)?", a: "At the attendant panel", d: ["On the P3 instrument panel", "On the P6 circuit breaker panel"] }
+    ];
+
+    let activeQuestions = [];
+    let currentOptionsMap = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let missedQuestions = [];
+    let isMistakeReviewMode = false;
+    let isLocked = false;
+    let advanceTimer = null;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const headerStats = document.getElementById("headerStats");
+    const headerResetBtn = document.getElementById("headerResetBtn");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startFullQuiz(fromRetryScreen) {
+      if (advanceTimer) clearTimeout(advanceTimer);
+
+      const shouldShuffle = fromRetryScreen
+        ? document.getElementById("shuffleToggleRetry").checked
+        : document.getElementById("shuffleToggleStart").checked;
+
+      document.getElementById("shuffleToggleStart").checked = shouldShuffle;
+      document.getElementById("shuffleToggleRetry").checked = shouldShuffle;
+
+      isMistakeReviewMode = false;
+      document.getElementById("mistakeModeTag").classList.add("hidden");
+
+      activeQuestions = shouldShuffle ? shuffleArray(B737_QUESTIONS) : [...B737_QUESTIONS];
+      resetSession();
+    }
+
+    function startMistakeReview() {
+      if (!missedQuestions.length) return;
+      if (advanceTimer) clearTimeout(advanceTimer);
+
+      isMistakeReviewMode = true;
+      document.getElementById("mistakeModeTag").classList.remove("hidden");
+      activeQuestions = shuffleArray([...missedQuestions]);
+      resetSession();
+    }
+
+    function resetSession() {
+      currentIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      missedQuestions = [];
+      isLocked = false;
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      headerStats.classList.remove("hidden");
+      headerStats.classList.add("flex");
+      headerResetBtn.classList.remove("hidden");
+
+      updateTelemetry();
+      renderQuestion();
+    }
+
+    function updateTelemetry() {
+      const total = activeQuestions.length || 60;
+      const pct = Math.round((correctCount / total) * 100);
+      document.getElementById("liveCorrect").textContent = correctCount;
+      document.getElementById("liveWrong").textContent = wrongCount;
+      document.getElementById("livePercent").textContent = `${pct}%`;
+
+      document.getElementById("mobileCorrect").textContent = correctCount;
+      document.getElementById("mobileWrong").textContent = wrongCount;
+      document.getElementById("mobilePercent").textContent = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      isLocked = false;
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      const card = document.getElementById("questionCard");
+      card.classList.remove("animate-card");
+      void card.offsetWidth;
+      card.classList.add("animate-card");
+
+      const countdownBar = document.getElementById("countdownBar");
+      countdownBar.style.transition = "none";
+      countdownBar.style.width = "0%";
+
+      document.getElementById("questionCounter").textContent = `Pregunta ${currentIndex + 1} / ${total}`;
+      document.getElementById("originalRef").textContent = `Ítem #${item.ref}`;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById("questionTextEn").textContent = item.q;
+      document.getElementById("questionTextEs").textContent = item.es;
+
+      const banner = document.getElementById("feedbackBanner");
+      banner.className = "mt-5 min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl border border-transparent opacity-0 transition-opacity duration-200";
+
+      const pool = shuffleArray([
+        { text: item.a, isCorrect: true },
+        { text: item.d[0], isCorrect: false },
+        { text: item.d[1], isCorrect: false },
+      ]);
+
+      const letters = ["A", "B", "C"];
+      currentOptionsMap = pool.map((opt, idx) => ({
+        letter: letters[idx],
+        text: opt.text,
+        isCorrect: opt.isCorrect,
+      }));
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      currentOptionsMap.forEach((optObj) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.letter = optObj.letter;
+        btn.onclick = () => handleAnswer(optObj.letter);
+        btn.className = [
+          "option-btn w-full text-left p-4 rounded-xl border border-slate-700/80 bg-slate-800/40",
+          "hover:bg-slate-800 hover:border-cyan-500/60 active:scale-[0.995]",
+          "transition-all duration-150 flex items-start gap-3.5 group cursor-pointer",
+        ].join(" ");
+
+        btn.innerHTML = `
+          <span class="option-badge w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 group-hover:border-cyan-400 group-hover:text-cyan-400 text-slate-300 font-mono text-xs font-bold uppercase flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+            ${optObj.letter}
+          </span>
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-white leading-snug flex-1">
+            ${optObj.text}
+          </span>
+          <span class="option-status shrink-0 mt-0.5 hidden"></span>
+        `;
+
+        container.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedLetter) {
+      if (isLocked) return;
+      isLocked = true;
+
+      const item = activeQuestions[currentIndex];
+      const chosenObj = currentOptionsMap.find((o) => o.letter === selectedLetter);
+      const correctObj = currentOptionsMap.find((o) => o.isCorrect);
+      const isRight = chosenObj.isCorrect;
+
+      const buttons = document.querySelectorAll(".option-btn");
+      const banner = document.getElementById("feedbackBanner");
+      const feedbackText = document.getElementById("feedbackText");
+
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-slate-800", "hover:border-cyan-500/60", "cursor-pointer");
+        btn.classList.add("cursor-default");
+
+        const letter = btn.dataset.letter;
+        const badge = btn.querySelector(".option-badge");
+        const statusIcon = btn.querySelector(".option-status");
+
+        if (letter === correctObj.letter) {
+          btn.classList.remove("bg-slate-800/40", "border-slate-700/80");
+          btn.classList.add("bg-emerald-500/15", "border-emerald-500");
+          badge.classList.remove("bg-slate-800", "border-slate-600", "text-slate-300");
+          badge.classList.add("bg-emerald-500", "border-emerald-400", "text-slate-950");
+          statusIcon.classList.remove("hidden");
+          statusIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        } else if (letter === selectedLetter && !isRight) {
+          btn.classList.remove("bg-slate-800/40", "border-slate-700/80");
+          btn.classList.add("bg-red-500/15", "border-red-500");
+          badge.classList.remove("bg-slate-800", "border-slate-600", "text-slate-300");
+          badge.classList.add("bg-red-500", "border-red-400", "text-white");
+          statusIcon.classList.remove("hidden");
+          statusIcon.innerHTML = `<svg class="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
         } else {
-          parentLabel.classList.add('is-incorrect');
-          feedbackMsg.className = "feedback-message incorrect";
-          feedbackMsg.innerHTML = "<strong>✗ INCORRECTO</strong><br>La respuesta correcta es: <u>" + correctAnswer + "</u>";
+          btn.classList.add("opacity-45");
         }
+      });
 
-        btnNext.className = "btn-next enabled";
-        btnNext.disabled = false;
-      };
-    });
-  });
+      if (isRight) {
+        correctCount++;
+        banner.className = "mt-5 min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 opacity-100 transition-opacity duration-200";
+        feedbackText.innerHTML = `<span>&#10003; ¡Respuesta correcta!</span>`;
+      } else {
+        wrongCount++;
+        missedQuestions.push({ ...item, userSelectedText: chosenObj.text });
+        banner.className = "mt-5 min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl border border-red-500/40 bg-red-500/10 text-red-300 opacity-100 transition-opacity duration-200";
+        feedbackText.innerHTML = `<span>&#10007; Incorrecta &mdash; Correcta: (${correctObj.letter})</span>`;
+      }
 
-  showCurrentQuestion();
-}
+      updateTelemetry();
 
-function showCurrentQuestion() {
-  activeQuestions.forEach(q => q.classList.remove('active'));
-  activeQuestions[currentStep].classList.add('active');
-  updateProgress();
-  resetFeedback();
-}
+      const delayMs = parseInt(document.getElementById("speedSelector").value, 10) || 1300;
+      document.getElementById("nextCountdownLabel").textContent = `Siguiente (${(delayMs / 1000).toFixed(1)}s)...`;
 
-function nextQuestion() {
-  if (btnNext.disabled) return;
-  currentStep++;
+      const countdownBar = document.getElementById("countdownBar");
+      countdownBar.className = `h-full ${isRight ? "bg-emerald-400" : "bg-amber-400"}`;
+      void countdownBar.offsetWidth;
+      countdownBar.style.transition = `width ${delayMs}ms linear`;
+      countdownBar.style.width = "100%";
 
-  if (currentStep < activeQuestions.length) {
-    showCurrentQuestion();
-  } else {
-    showCompletion();
-  }
-}
+      advanceTimer = setTimeout(() => {
+        currentIndex++;
+        if (currentIndex < activeQuestions.length) {
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }, delayMs);
+    }
 
-function updateProgress() {
-  progressBadge.innerText = "Pregunta " + (currentStep + 1) + " de " + activeQuestions.length;
-}
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      headerResetBtn.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
 
-function resetFeedback() {
-  feedbackMsg.style.display = "none";
-  feedbackMsg.className = "feedback-message";
-  btnNext.className = "btn-next";
-  btnNext.disabled = true;
-}
+      const total = activeQuestions.length;
+      const finalPercent = Math.round((correctCount / total) * 100);
+      const passed = finalPercent >= 80;
+      const minRequired = Math.ceil(total * 0.8);
 
-function showCompletion() {
-  quizForm.style.display = 'none';
-  progressBadge.style.display = 'none';
-  completionScreen.style.display = 'block';
-  document.getElementById('completionText').innerText =
-    "Has completado con éxito las " + activeQuestions.length + " preguntas de esta sección.";
-}
+      document.getElementById("finalScorePercent").textContent = `${finalPercent}%`;
+      document.getElementById("finalCorrectCount").textContent = `${correctCount}/${total}`;
 
-function restartCurrentSection() {
-  startSection(currentMode);
-}
+      const iconWrapper = document.getElementById("resultIconWrapper");
+      const badge = document.getElementById("resultBadge");
+      const title = document.getElementById("resultTitle");
+      const subtitle = document.getElementById("resultSubtitle");
+      const scoreEl = document.getElementById("finalScorePercent");
 
-function returnToMenu() {
-  quizForm.style.display = 'none';
-  completionScreen.style.display = 'none';
-  btnBackMenu.style.display = 'none';
-  progressBadge.style.display = 'none';
-  menuScreen.style.display = 'block';
-  headerTitle.innerText = 'MENÚ PRINCIPAL - INGLES TÉCNICO';
-}
-</script>
+      if (passed) {
+        iconWrapper.className = "w-16 h-16 rounded-2xl flex items-center justify-center mb-4 border bg-emerald-500/15 border-emerald-500/40 text-emerald-400";
+        iconWrapper.innerHTML = `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        badge.className = "px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-2 border bg-emerald-500/15 border-emerald-500/40 text-emerald-400";
+        badge.textContent = "APROBADO (>= 80%)";
+        title.textContent = isMistakeReviewMode ? "¡Repaso Aprobado!" : "¡Examen Boeing 737 Aprobado!";
+        subtitle.textContent = `Obtuviste ${finalPercent}% (${correctCount}/${total}), superando el mínimo de 80%.`;
+        scoreEl.className = "text-2xl sm:text-3xl font-mono font-extrabold text-emerald-400";
+      } else {
+        const needed = minRequired - correctCount;
+        iconWrapper.className = "w-16 h-16 rounded-2xl flex items-center justify-center mb-4 border bg-red-500/15 border-red-500/40 text-red-400";
+        iconWrapper.innerHTML = `<svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+        badge.className = "px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-2 border bg-red-500/15 border-red-500/40 text-red-400";
+        badge.textContent = "NO APROBADO (< 80%)";
+        title.textContent = "Nota insuficiente para aprobar";
+        subtitle.textContent = `Obtuviste ${finalPercent}% (${correctCount}/${total}). Necesitas al menos 80% (${minRequired}/${total}). Te faltaron ${needed} acierto${needed === 1 ? "" : "s"}.`;
+        scoreEl.className = "text-2xl sm:text-3xl font-mono font-extrabold text-red-400";
+      }
 
+      const reviewBtn = document.getElementById("reviewMistakesBtn");
+      const missedSection = document.getElementById("missedSection");
+      const missedList = document.getElementById("missedList");
+
+      if (missedQuestions.length > 0) {
+        reviewBtn.classList.remove("hidden");
+        document.getElementById("btnMissedCount").textContent = missedQuestions.length;
+        missedSection.classList.remove("hidden");
+        document.getElementById("missedCountLabel").textContent = missedQuestions.length;
+
+        missedList.innerHTML = missedQuestions.map((m) => `
+          <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700/70 text-left">
+            <div class="text-xs font-mono text-slate-400 mb-1">Ítem #${m.ref}</div>
+            <div class="text-sm font-semibold text-white">${m.q}</div>
+            <div class="text-xs text-cyan-300 mt-0.5 mb-2.5">${m.es}</div>
+            <div class="space-y-1.5 text-xs">
+              <div class="px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300">
+                <strong>Tu respuesta:</strong> ${m.userSelectedText}
+              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
+                <strong>Correcta:</strong> ${m.a}
+              </div>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        reviewBtn.classList.add("hidden");
+        missedSection.classList.add("hidden");
+      }
+
+      renderFullAnswerKey();
+    }
+
+    function renderFullAnswerKey() {
+      const container = document.getElementById("answerKeyContent");
+      container.innerHTML = B737_QUESTIONS.map((item) => `
+        <div class="p-3.5 rounded-xl bg-boeing-900 border border-slate-800/90 text-left">
+          <div class="flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-400 font-mono text-xs font-bold shrink-0 mt-0.5">#${item.ref}</span>
+            <div class="flex-1">
+              <div class="text-xs sm:text-sm font-semibold text-slate-200">${item.q}</div>
+              <div class="text-xs text-cyan-300/90 mt-0.5 mb-1.5">${item.es}</div>
+              <div class="text-xs text-emerald-400 font-medium bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-1.5">
+                &#10003; ${item.a}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleSitesGuide() {
+      const panel = document.getElementById("sitesGuidePanel");
+      const chevron = document.getElementById("sitesGuideChevron");
+      const isHidden = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !isHidden);
+      chevron.classList.toggle("rotate-180", isHidden);
+    }
+
+    function toggleAnswerKey() {
+      const content = document.getElementById("answerKeyContent");
+      const chevron = document.getElementById("answerKeyChevron");
+      const isHidden = content.classList.contains("hidden");
+      content.classList.toggle("hidden", !isHidden);
+      chevron.classList.toggle("rotate-180", isHidden);
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function executeReset() {
+      closeResetModal();
+      startFullQuiz(false);
+    }
+  </script>
 </body>
 </html>
-
+```
